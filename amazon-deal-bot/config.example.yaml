@@ -1,0 +1,36 @@
+# Copia este archivo como config.yaml y edítalo.
+
+# Tienda de Amazon: mx, es, com, co.uk, de, fr, it, ca, co.jp, in
+marketplace: mx
+
+# Cada cuántos minutos revisar los precios
+check_interval_minutes: 30
+
+# Productos a vigilar.
+#   asin: el código de 10 caracteres que aparece en la URL del producto
+#         (amazon.com.mx/dp/B0XXXXXXXX  ->  B0XXXXXXXX)
+#   target_price: avisar cuando el precio sea IGUAL o MENOR a este valor
+#   name: opcional, solo para identificarlo en los avisos
+products:
+  - asin: B0BSHF7WHW
+    name: Audífonos ejemplo
+    target_price: 3500
+  - asin: B09G9FPHY6
+    name: Tablet ejemplo
+    target_price: 6000
+
+# Volver a avisar del mismo producto solo si bajó más, o tras estas horas
+realert_after_hours: 24
+
+notifications:
+  telegram:
+    enabled: true
+    # Se recomienda ponerlos como variables de entorno (ver README):
+    # TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID
+  email:
+    enabled: false
+    smtp_host: smtp.gmail.com
+    smtp_port: 587
+    to: tu-correo@ejemplo.com
+    # Usuario y contraseña de aplicación por variables de entorno:
+    # SMTP_USER y SMTP_PASSWORD
